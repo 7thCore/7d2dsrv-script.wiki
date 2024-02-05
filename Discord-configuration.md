@@ -6,10 +6,10 @@ You can run this function again to reconfigure, enable or disable Discord integr
 
 # Using the script
 
-Login to the ausrv user, run the script and follow the instructions:
+Login to the 7d2dsrv user, run the script and follow the instructions:
 
 ```
-ausrv-script config_discord
+7d2dsrv-script config_discord
 ```
 
 -------------------------
@@ -19,7 +19,7 @@ ausrv-script config_discord
 Create the following file and add these lines to it based on your desired configuration (1 is true, 0 is false):
 
 ```
-/srv/ausrv/config/ausrv-discord.conf
+/srv/7d2dsrv/config/7d2dsrv-discord.conf
 ```
 
 ```
@@ -38,7 +38,7 @@ discord_color_crash=16711680
 Then add your discord webhooks to the following file (each webhook has to be in it's own line):
 
 ```
-/srv/ausrv/config/discord_webhooks.txt
+/srv/7d2dsrv/config/discord_webhooks.txt
 ```
 
 ```

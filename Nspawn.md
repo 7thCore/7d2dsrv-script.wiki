@@ -214,7 +214,7 @@ LinkJournal=try-guest
 
 [Files]
 Bind=/path/on/host:/path/on/container
-TemporaryFileSystem=/srv/ausrv/tmpfs:rw,size=8G,gid=985,mode=0777
+TemporaryFileSystem=/srv/7d2dsrv/tmpfs:rw,size=8G,gid=985,mode=0777
 ```
 
 The lines under `[Files]` are not nedded if you don't plan to use a ramdisk (note the size=42G means 42 gigabyte ramdisk) and a shared folder between the host and guest.

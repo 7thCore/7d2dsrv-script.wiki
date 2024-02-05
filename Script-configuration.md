@@ -4,10 +4,10 @@ There's really not much to do with the first configuration of the script appart 
 
 # User login and script configuration
 
-Login to the ausrv user, run the script and follow the instructions:
+Login to the 7d2dsrv user, run the script and follow the instructions:
 
 ```
-ausrv-script config_script
+7d2dsrv-script config_script
 ```
 
 # Manual configuration
@@ -15,7 +15,7 @@ ausrv-script config_script
 These are the default values for the script configuration:
 
 ```
-/srv/ausrv/config/ausrv-script.conf
+/srv/7d2dsrv/config/7d2dsrv-script.conf
 ```
 ```
 script_bckp_delold=7

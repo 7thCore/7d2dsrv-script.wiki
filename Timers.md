@@ -26,26 +26,26 @@ You can change when the timers trigger by creating an override for each timer wi
 For the first timer:
 
 ```
-systemctl --user edit ausrv-timer-1.timer
+systemctl --user edit 7d2dsrv-timer-1.timer
 ```
 
 For the second timer:
 
 ```
-systemctl --user edit ausrv-timer-2.timer
+systemctl --user edit 7d2dsrv-timer-2.timer
 ```
 
 This will create a override.conf file and open it in a editor.
 
 ```
-### Editing /srv/anvsrv/.config/systemd/user/ausrv-timer-1.timer.d/override.conf
+### Editing /srv/anvsrv/.config/systemd/user/7d2dsrv-timer-1.timer.d/override.conf
 ### Anything between here and the comment below will become the new contents of the file
 
 
 
 ### Lines below this comment will be discarded
 
-### /srv/anvsrv/.config/systemd/user/ausrv-timer-1.timer
+### /srv/anvsrv/.config/systemd/user/7d2dsrv-timer-1.timer
 ```
 
 To change the schedule of the timers you will have to edit both timers, one to add the new time and the other to remove the same time from it so both of them do not trigger at the same time. For this example we will change them so another backup will be done at 15:00 (3pm). Timers are written in a 24 hour format.
@@ -53,7 +53,7 @@ To change the schedule of the timers you will have to edit both timers, one to a
 For the first timer:
 
 ```
-### Editing /srv/anvsrv/.config/systemd/user/ausrv-timer-1.timer.d/override.conf
+### Editing /srv/anvsrv/.config/systemd/user/7d2dsrv-timer-1.timer.d/override.conf
 ### Anything between here and the comment below will become the new contents of the file
 
 [Timer]
@@ -66,13 +66,13 @@ OnCalendar=*-*-* 18:00:00
 
 ### Lines below this comment will be discarded
 
-### /srv/anvsrv/.config/systemd/user/ausrv-timer-1.timer
+### /srv/anvsrv/.config/systemd/user/7d2dsrv-timer-1.timer
 ```
 
 For the second timer:
 
 ```
-### Editing /srv/anvsrv/.config/systemd/user/ausrv-timer-2.timer.d/override.conf
+### Editing /srv/anvsrv/.config/systemd/user/7d2dsrv-timer-2.timer.d/override.conf
 ### Anything between here and the comment below will become the new contents of the file
 
 [Timer]
@@ -102,7 +102,7 @@ OnCalendar=*-*-* 23:00:00
 
 ### Lines below this comment will be discarded
 
-### /srv/anvsrv/.config/systemd/user/ausrv-timer-2.timer
+### /srv/anvsrv/.config/systemd/user/7d2dsrv-timer-2.timer
 ```
 
 The diffrence between the normal and the modified timers now is that in the first timer we added the line `OnCalendar=*-*-* 15:00:00` and we removed it from the second timer. The empty `OnCalendar=` line is mandatory to clear all trigger times or you are just adding them to the timer.

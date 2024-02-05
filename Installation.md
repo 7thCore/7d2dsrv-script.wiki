@@ -29,26 +29,26 @@ Then create a new file at `/etc/pacman.d/seventhcore-scripts-repo` and add the f
 ```
 [seventhcore-scripts-repo]
 SigLevel = Optional TrustAll
-Server = https://raw.githubusercontent.com/7thCore/pkg-repo/pkg-arch
+Server = https://gitlab.7thcore.eu/7thCore/pkg-repo/-/raw/pkg-arch
 ```
 
-You can now install the script by running `pacman -Sy ausrv-script`
+You can now install the script by running `pacman -Sy 7d2dsrv-script`
 
 **Debian based distro**
 
 First you need to download and add the repository public key to your keyring. Now because apt-key is deprecated we will be using a diffrent command to get the key:
 
 ```
-wget --quiet -O - https://raw.githubusercontent.com/7thCore/pkg-repo/pkg-debian/seventhcore-scripts-repo.key | gpg --dearmor | sudo tee "/usr/share/keyrings/seventhcore-scripts-repo.gpg" >/dev/null
+wget --quiet -O - https://gitlab.7thcore.eu/7thCore/pkg-repo/-/raw/pkg-debian/seventhcore-scripts-repo.key | gpg --dearmor | sudo tee "/usr/share/keyrings/seventhcore-scripts-repo.gpg" >/dev/null
 ```
 
 Now create a new file at `/etc/apt/sources.list.d/seventhcore-scripts-repo.list` and add the following content:
 
 ```
-deb [signed-by=/usr/share/keyrings/seventhcore-scripts-repo.gpg] https://raw.githubusercontent.com/7thCore/pkg-repo/pkg-debian stable main
+deb [signed-by=/usr/share/keyrings/seventhcore-scripts-repo.gpg] https://gitlab.7thcore.eu/7thCore/pkg-repo/-/raw/pkg-debian stable main
 ```
 
-You can now install the script by running `apt update` and after that `apt install ausrv-script`
+You can now install the script by running `apt update` and after that `apt install 7d2dsrv-script`
 
 -------------------------
 
@@ -59,13 +59,13 @@ Download the package to your server.
 **Arch based distro:**
 
 ```
-pacman -U /path/to/ausrv-script-1.0-1-x86_64.pkg.tar.zst
+pacman -U /path/to/7d2dsrv-script-1.0-1-x86_64.pkg.tar.zst
 ```
 
 **Debian based distro:**
 
 ```
-apt install /path/to/ausrv-server_1.0-1_amd64.deb
+apt install /path/to/7d2dsrv-server_1.0-1_amd64.deb
 ```
 
 All the required packages are listed as dependacies in the script package and they will be installed automaticaly
@@ -77,28 +77,28 @@ All the required packages are listed as dependacies in the script package and th
 Log in to your server with ssh and execute:
 
 ```
-git clone https://github.com/7thCore/ausrv-script
+git clone https://github.com/7thCore/7d2dsrv-script
 ```
 
-Copy the ausrv scripts to /usr/bin
+Copy the 7d2dsrv scripts to /usr/bin
 
 ```
-cp ./ausrv-script.bash /usr/bin/ausrv-script
+cp ./7d2dsrv-script.bash /usr/bin/7d2dsrv-script
 ```
 
 **User and folder structure creation**
 
-Create the ausrv user
+Create the 7d2dsrv user
 
 ```
-useradd --system -g ausrv -d /srv/ausrv/ -s /bin/bash ausrv
+useradd --system -g 7d2dsrv -d /srv/7d2dsrv/ -s /bin/bash 7d2dsrv
 ```
 
 Create the folder structure for the server:
 
 ```
-mkdir -p /srv/ausrv/{config,updates,backups,logs}
-mkdir -p /srv/ausrv/.config/systemd/user
+mkdir -p /srv/7d2dsrv/{config,updates,backups,logs}
+mkdir -p /srv/7d2dsrv/.config/systemd/user
 ```
 
 **Service and timer installation**
@@ -106,22 +106,22 @@ mkdir -p /srv/ausrv/.config/systemd/user
 Copy all the .service and .timer files to the user directory
 
 ```
-cp ./*.service /srv/ausrv/.config/systemd/user/
-cp ./*.timer /srv/ausrv/.config/systemd/user/
+cp ./*.service /srv/7d2dsrv/.config/systemd/user/
+cp ./*.timer /srv/7d2dsrv/.config/systemd/user/
 ```
 
 **Bash profile installation and permissions configuration**
 
-Copy the bash profile to the ausrv directory
+Copy the bash profile to the 7d2dsrv directory
 
 ```
-cp ./bash_profile /srv/ausrv/.bash_profile
+cp ./bash_profile /srv/7d2dsrv/.bash_profile
 ```
 
 Give file permissions to the user
 
 ```
-chown -R ausrv:ausrv /srv/ausrv
+chown -R 7d2dsrv:7d2dsrv /srv/7d2dsrv
 ```
 
 **Configure user service**
@@ -129,16 +129,16 @@ chown -R ausrv:ausrv /srv/ausrv
 Start the user service and enable linger
 
 ```
-loginctl enable-linger ausrv
-systemctl start user@$(id -u ausrv).service
+loginctl enable-linger 7d2dsrv
+systemctl start user@$(id -u 7d2dsrv).service
 ```
 -------------------------
 
 # User login and script configuration
 
 ```
-sudo -i -u ausrv
-ausrv-script config_script
+sudo -i -u 7d2dsrv
+7d2dsrv-script config_script
 ```
 
 -------------------------

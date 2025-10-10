@@ -1,5 +1,11 @@
 # Update 2025-10-10
 
+- Changed style of script name and version in output
+
+-------------------------
+
+# Update 2025-10-10
+
 - Removed more log functions
 - more fixed for systemd services
 - user added to systemd-journal group
